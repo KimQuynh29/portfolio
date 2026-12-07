@@ -99,11 +99,11 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Instrument Serif"', 'sans-serif'],
-        'headline': ['"Instrument Serif"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
+        'display': ['Montserrat', 'sans-serif'],
+        'headline': ['Montserrat', 'sans-serif'],
+        'title': ['Montserrat', 'sans-serif'],
+        'body': ['Montserrat', 'sans-serif'],
+        'label': ['Montserrat', 'sans-serif'],
       },
       fontSize: {
         'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
@@ -135,7 +135,8 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -177,43 +178,126 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.5); }
     }
+    .hero-greeting {
+      font-family: Allura, "Segoe Script", cursive;
+      font-size: clamp(3rem, 6vw, 5.25rem);
+      line-height: 1;
+      color: #855300;
+    }
+
+    .hero-name {
+      font-size: clamp(2rem, 4.75vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+      color: #946000;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.25rem;
+      padding: 0.65rem clamp(1.25rem, 3vw, 2rem);
+      border: 3px solid #392e1e;
+      border-radius: 9999px;
+      background: #fff;
+      color: #392e1e;
+      box-shadow: 0 5px 0 #392e1e;
+      font-weight: 700;
+    }
+
+    .hero-cta-primary { background: #ffdc60; }
+    .hero-cta:hover { background: #fff7dd; }
+    .hero-cta-primary:hover { background: #ffe47e; }
+    .hero-cta:focus-visible { outline: 2px solid #855300; outline-offset: 5px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-cta {
+        transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+      }
+
+      .hero-cta:hover {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #392e1e;
+      }
+
+      .hero-cta:active {
+        transform: translateY(5px);
+        box-shadow: 0 0 0 #392e1e;
+      }
+    }
+    .site-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      min-height: 4.5rem;
+      padding-block: 0.65rem;
+    }
+
+    .site-header .brand-link { white-space: nowrap; }
+    .site-header .brand-name { font-size: 1.125rem; font-weight: 800; }
+
+    .site-nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(0.125rem, 0.8vw, 0.65rem);
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 0.2rem;
+    }
+
+    .site-nav a {
+      flex: none;
+      padding: 0.625rem clamp(0.65rem, 1.25vw, 1rem);
+      border-radius: 9999px;
+      color: #534434;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover, .site-nav a[aria-current="location"] { color: #613b00; }
+    .site-nav a:focus-visible { outline: 2px solid #855300; outline-offset: 1px; }
+
+    .site-nav-line {
+      position: absolute;
+      left: 0;
+      bottom: 0.2rem;
+      height: 3px;
+      border-radius: 9999px;
+      background: #facc15;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .site-nav-line { transition: transform 220ms ease, width 220ms ease; }
+    }
+
+    main > section[id] { scroll-margin-top: 7.5rem; }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-pika-yellow selection:text-light-on-primary-container">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
-      <div class="max-w-6xl mx-auto px-page-margin py-3 flex items-center justify-between gap-4">
+    <header class="site-header sticky top-0 z-40 bg-white border-b border-light-outline-variant">
+      <div class="site-header-inner max-w-6xl mx-auto px-page-margin">
         <a href="#home" class="brand-link inline-flex items-center gap-2.5">
           <span class="brand-bolt" aria-hidden="true">⚡</span>
-          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kim Quỳnh</span>
+          <span class="brand-name font-title text-light-on-surface">Kim Quỳnh</span>
         </a>
 
-        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-light-surface-container-low border border-light-outline-variant rounded-full p-1">
-          <a href="#home" class="px-4 py-1.5 rounded-full bg-pika-yellow text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">Home</span>
-          </a>
-          <a href="#about" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-lg transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">About</span>
-          </a>
-          <a href="#projects" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-lg transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">Projects</span>
-          </a>
-          <a href="#skills" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-lg transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">Skills &amp; Exp</span>
-          </a>
-          <a href="#certificates" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-lg transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">Certificates</span>
-          </a>
-          <a href="#contact" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-lg transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">Contact</span>
-          </a>
+        <nav aria-label="Primary Navigation" class="site-nav font-label text-label-lg">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills &amp; Exp</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+          <span class="site-nav-line" aria-hidden="true"></span>
         </nav>
-<!--        <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">-->
-<!--          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>-->
-<!--          <span data-design-text-token="label-lg">Say Hello</span>-->
-<!--        </a>-->
       </div>
     </header>
 
@@ -225,14 +309,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="lg:col-span-7 flex flex-col gap-6 items-start">
             <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-2 rounded-full bg-pika-yellow text-light-on-primary-container px-4 py-1.5 font-label text-label-lg">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
-              <span data-design-text-token="label-lg">AI &amp; Fullstack Engineer Portfolio</span>
+              <span data-design-text-token="label-lg"> Hi, Pika Pika!</span>
             </span>
 
             <div class="flex flex-col gap-2">
-              <p data-design-text-token="headline-md" class="font-headline italic text-headline-md text-light-primary">
-                Hi there, I’m
+              <p class="hero-greeting">
+                Hi, I’m
               </p>
-              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              <h1 class="hero-name font-display">
                 Huỳnh Thị Kim Quỳnh
               </h1>
               <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant flex flex-wrap items-center gap-2">
@@ -249,12 +333,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <a href="#projects" class="hero-cta hero-cta-primary">
                 <span data-design-text-token="label-lg">Explore Projects</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
               </a>
 
-              <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <a href="#contact" class="hero-cta">
                 <span data-design-text-token="label-lg">Get in Touch</span>
               </a>
 
@@ -272,18 +355,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Hero Illustration -->
           <div class="lg:col-span-5 flex justify-center">
             <div class="relative w-full max-w-md">
-              <div class="rounded-xl bg-light-surface-container-low border-2 border-pika-yellow p-3">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrByryDNrm2rH1S_ih-9xm8YMi5HZIWuEXfhRiCEQszQY5AQTgpwBtvhq1vS3ZGCZOI6yo2z56EW5lLkLyfwQbqK-0Ng656d-xLrOX4ogZe1oA9FXJLMqhT9D_RBbEnY3VZV-A48vwl_8c_xZOJrBbwlNunAJ2NTMPMfPzQkhDNxZlf2asmx270AOy79g-GYXosWhltWFQDbJFkih0V7goo9dJy94mTqIafQKqf0mzm8XCgycIpAEm5msKI" alt="Cute Pikachu-inspired coding companion with glasses beside a laptop" class="w-full aspect-square object-cover rounded-lg">
-              </div>
-              <div class="mt-4 flex items-center justify-between gap-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-5 py-2.5">
-                <span class="inline-flex items-center gap-2 font-label text-label-sm text-light-on-surface tabular-nums">
-                  <span class="w-2.5 h-2.5 rounded-full bg-pika-yellow border border-light-primary" aria-hidden="true"></span>
-                  <span data-design-text-token="label-sm">VGU × Frankfurt UAS</span>
-                </span>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">
-                  GPA 8.1 / 10
-                </span>
-              </div>
+              <img src="./src/assets/hi.png" alt="Portfolio hero illustration" class="block w-full h-auto">
+<!--              <div class="mt-4 flex items-center justify-between gap-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-5 py-2.5">-->
+<!--                <span class="inline-flex items-center gap-2 font-label text-label-sm text-light-on-surface tabular-nums">-->
+<!--                  <span class="w-2.5 h-2.5 rounded-full bg-pika-yellow border border-light-primary" aria-hidden="true"></span>-->
+<!--                  <span data-design-text-token="label-sm">VGU × Frankfurt UAS</span>-->
+<!--                </span>-->
+<!--                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">-->
+<!--                  GPA 8.1 / 10-->
+<!--                </span>-->
+<!--              </div>-->
             </div>
           </div>
         </div>
@@ -787,11 +868,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-10">
       <div class="max-w-6xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-pika-yellow text-light-on-primary-container">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
-          </span>
+<!--          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-pika-yellow text-light-on-primary-container">-->
+<!--            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>-->
+<!--          </span>-->
           <span data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface">
-            Huỳnh Thị Kim Quỳnh • Sunny Pikachu Portfolio
+            Huỳnh Thị Kim Quỳnh • Portfolio
           </span>
         </div>
         <div class="flex items-center gap-6 font-label text-label-lg">
@@ -806,6 +887,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
+      const siteHeader = document.querySelector('.site-header');
+      const siteNav = document.querySelector('.site-nav');
+      const navLine = siteNav.querySelector('.site-nav-line');
+      const navItems = [...siteNav.querySelectorAll('a')].map((link) => ({
+        link,
+        section: document.getElementById(link.hash.slice(1)),
+      }));
+      let currentLink;
+      let navFrame;
+
+      function updateCurrentLink() {
+        navFrame = undefined;
+        const readingLine = siteHeader.getBoundingClientRect().bottom + 60;
+        const page = document.documentElement;
+        const atBottom = page.scrollTop > 0 &&
+          page.scrollHeight - page.scrollTop - page.clientHeight <= 2;
+        const visibleItem = navItems.findLast(({ section }) =>
+          section.getBoundingClientRect().top <= readingLine
+        );
+        const { link } = atBottom ? navItems.at(-1) : (visibleItem || navItems[0]);
+        if (link !== currentLink) {
+          siteNav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+          link.setAttribute('aria-current', 'location');
+          currentLink = link;
+        }
+        const inset = parseFloat(getComputedStyle(link).paddingLeft);
+        navLine.style.width = `${link.offsetWidth - inset * 2}px`;
+        navLine.style.transform = `translateX(${link.offsetLeft + inset}px)`;
+      }
+
+      function scheduleNavUpdate() {
+        navFrame ??= requestAnimationFrame(updateCurrentLink);
+      }
+
+      updateCurrentLink();
+      window.addEventListener('scroll', scheduleNavUpdate, { passive: true });
+      window.addEventListener('hashchange', scheduleNavUpdate);
+      new ResizeObserver(scheduleNavUpdate).observe(siteHeader);
+      document.fonts.ready.then(scheduleNavUpdate);
+
       // Project filter interaction
       const filterBtns = document.querySelectorAll('.project-filter-btn');
       const projectCards = document.querySelectorAll('.project-card');
