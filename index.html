@@ -40,7 +40,7 @@ globalThis.tailwind.config = {
         'light-surface-container-highest': '#F0E0D1',
         'light-on-surface': '#221A12',
         'light-surface-variant': '#F5DFC8',
-        'light-on-surface-variant': '#534434',
+        'light-on-surface-variant': 'black',
         'light-outline': '#867461',
         'light-outline-variant': '#D8C3AD',
         'light-inverse-surface': '#382F25',
@@ -287,6 +287,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .section-heading {
       color: #831923;
     }
+    .greeting-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .greeting-pikachu {
+      width: clamp(4rem, 9vw, 6rem);
+      flex: none;
+    }
+
+    .greeting-pikachu image {
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+    .greeting-paw { transform-origin: 890px 1190px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .greeting-paw { animation: pika-paw-wave 650ms ease-in-out infinite; }
+    }
+
+    @keyframes pika-paw-wave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(11deg); }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-pika-yellow selection:text-light-on-primary-container">
@@ -324,23 +349,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
 
             <div class="flex flex-col gap-2">
-              <p class="hero-greeting">
-                Hi, I’m
-              </p>
+              <div class="greeting-row">
+                <p class="hero-greeting">Hi, I’m</p>
+                <svg class="greeting-pikachu" viewBox="185 110 1530 1810" aria-hidden="true">
+                  <defs>
+                    <path id="pika-paw-shape" d="M847 1245Q755 1175 724 992L702 965Q699 955 726 945L721 925Q717 914 750 917L753 895Q757 883 781 898L791 878Q796 867 814 889L829 909Q850 888 858 904L864 939Q942 995 983 1090L1015 1131Q959 1114 938 1190Q913 1250 847 1245Z"/>
+                    <clipPath id="pika-paw-clip"><use href="#pika-paw-shape"/></clipPath>
+                    <mask id="pika-body-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="2048">
+                      <rect width="2048" height="2048" fill="white"/>
+                      <use href="#pika-paw-shape" fill="black" stroke="black" stroke-width="18" stroke-linejoin="round"/>
+                    </mask>
+                  </defs>
+                  <image href="./src/assets/pikachu-greeting.png" width="2048" height="2048" mask="url(#pika-body-mask)"/>
+                  <g class="greeting-paw" clip-path="url(#pika-paw-clip)">
+                    <image href="./src/assets/pikachu-greeting.png" width="2048" height="2048"/>
+                  </g>
+                </svg>
+              </div>
               <h1 class="section-heading hero-name font-display">
                 Huỳnh Thị Kim Quỳnh
               </h1>
               <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant flex flex-wrap items-center gap-2">
-                <span>Fullstack Developer</span>
-                <span class="w-1.5 h-1.5 rounded-full bg-pika-cheek" aria-hidden="true"></span>
-                <span>Data Analyst</span>
-                <span class="w-1.5 h-1.5 rounded-full bg-pika-cheek" aria-hidden="true"></span>
-                <span>Applied AI</span>
+                <span>Bachelor of Computer Science Engineering (CSE)</span>
+<!--                <span class="w-1.5 h-1.5 rounded-full bg-pika-cheek" aria-hidden="true"></span>-->
+<!--                <span>Data Analyst</span>-->
+<!--                <span class="w-1.5 h-1.5 rounded-full bg-pika-cheek" aria-hidden="true"></span>-->
+<!--                <span>Applied AI</span>-->
               </p>
             </div>
 
             <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-              I enjoy understanding requirements, analyzing, and building production. My goal is to turn complex problems into clear, practical results and build user-friendly web applications. I actively use AI tools and apply my knowledge of NLP, LLMs, and RAG to work smarter, from drafting and debugging to analyzing data.            </p>
+              I enjoy understanding requirements, analyzing, and building production. My goal is to turn complex problems into clear, practical results and build user-friendly web applications. </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a href="#projects" class="hero-cta hero-cta-primary">
@@ -398,33 +437,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
 
             <div class="mt-6 max-w-4xl space-y-4 font-body text-body-lg text-light-on-surface-variant">
-              <p>I’m a Computer Science Engineering student at Vietnamese-German University (VGU) who completed a Double Degree semester at Frankfurt University of Applied Sciences with a DAAD scholarship.</p>
-              <p>From fine-tuning Qwen2-VL multimodal models for clinical diagnosis to shipping multi-role fullstack web apps and leading alumni-student networking events at VGU, I love turning complex engineering challenges into warm, reliable software.</p>
+              <p>Computer Science Engineering graduate at Vietnamese-German University (VGU), with a double-degree study-stay at Frankfurt University of Applied Sciences in Germany.</p>
+              <p>Through academic projects, I gained experience in full-stack development, data analysis, and building a small AI chatbot. I also worked as a frontend developer during my internship at Webie Vietnam and have some experience supporting customers.</p>
+              <p>My ambition is to apply my technical skills, analytical thinking, and AI knowledge to understand business needs, turn data into clear insights, and build user-friendly web applications. I am currently exploring opportunities in software engineering, data analysis, BA, and applied AI.</p>
             </div>
 
-            <ul aria-label="Highlights" class="mt-8 grid grid-cols-1 overflow-hidden rounded-xl border border-light-outline-variant bg-light-secondary-container/40 divide-y divide-light-outline-variant sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:grid-cols-1 lg:divide-x-0 lg:divide-y xl:grid-cols-3 xl:divide-x xl:divide-y-0">
-              <li class="flex items-center gap-4 px-5 py-4">
-                <span class="material-symbols-outlined text-2xl text-light-primary" aria-hidden="true">school</span>
-                <div>
-                  <p class="font-title font-bold text-light-on-surface">8.1 / 10</p>
-                  <p class="font-label text-label-sm text-light-on-surface-variant">VN GPA (2.1 German)</p>
-                </div>
-              </li>
-              <li class="flex items-center gap-4 px-5 py-4">
-                <span class="material-symbols-outlined text-2xl text-light-primary" aria-hidden="true">code</span>
-                <div>
-                  <p class="font-title font-bold text-light-on-surface">4+</p>
-                  <p class="font-label text-label-sm text-light-on-surface-variant">AI &amp; Web Projects</p>
-                </div>
-              </li>
-              <li class="flex items-center gap-4 px-5 py-4">
-                <span class="material-symbols-outlined text-2xl text-light-primary" aria-hidden="true">workspace_premium</span>
-                <div>
-                  <p class="font-title font-bold text-light-on-surface">DAAD</p>
-                  <p class="font-label text-label-sm text-light-on-surface-variant">WS 2024/25 Scholar</p>
-                </div>
-              </li>
-            </ul>
+<!--            <ul aria-label="Highlights" class="mt-8 grid grid-cols-1 overflow-hidden rounded-xl border border-light-outline-variant bg-light-secondary-container/40 divide-y divide-light-outline-variant sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:grid-cols-1 lg:divide-x-0 lg:divide-y xl:grid-cols-3 xl:divide-x xl:divide-y-0">-->
+<!--              <li class="flex items-center gap-4 px-5 py-4">-->
+<!--                <span class="material-symbols-outlined text-2xl text-light-primary" aria-hidden="true">school</span>-->
+<!--                <div>-->
+<!--                  <p class="font-title font-bold text-light-on-surface">8.1 / 10</p>-->
+<!--                  <p class="font-label text-label-sm text-light-on-surface-variant">VN GPA (2.1 German)</p>-->
+<!--                </div>-->
+<!--              </li>-->
+<!--              <li class="flex items-center gap-4 px-5 py-4">-->
+<!--                <span class="material-symbols-outlined text-2xl text-light-primary" aria-hidden="true">code</span>-->
+<!--                <div>-->
+<!--                  <p class="font-title font-bold text-light-on-surface">4+</p>-->
+<!--                  <p class="font-label text-label-sm text-light-on-surface-variant">AI &amp; Web Projects</p>-->
+<!--                </div>-->
+<!--              </li>-->
+<!--              <li class="flex items-center gap-4 px-5 py-4">-->
+<!--                <span class="material-symbols-outlined text-2xl text-light-primary" aria-hidden="true">workspace_premium</span>-->
+<!--                <div>-->
+<!--                  <p class="font-title font-bold text-light-on-surface">DAAD</p>-->
+<!--                  <p class="font-label text-label-sm text-light-on-surface-variant">WS 2024/25 Scholar</p>-->
+<!--                </div>-->
+<!--              </li>-->
+<!--            </ul>-->
 
             <h3 class="mt-10 font-title text-2xl font-bold text-light-on-surface">Key Skills</h3>
             <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -656,9 +696,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span data-design-text-token="label-sm">GPA 8.1 / 10</span>
                   </span>
                 </div>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
-                  B.Sc. Computer Science Engineering — VGU
-                </h3>
+
                 <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
                   Vietnamese-German University • Organized university events, guided prospective students, and coordinated alumni-student networking programs.
                 </p>
