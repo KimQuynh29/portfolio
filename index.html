@@ -505,16 +505,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- SECTION 3: PROJECTS -->
-      <section id="projects" class="bg-light-surface py-16 md:py-20 border-t border-light-outline-variant">
+      <section id="projects" aria-labelledby="projects-heading" class="bg-light-surface py-16 md:py-20 border-t border-light-outline-variant">
         <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-10">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div class="flex flex-col gap-2">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">
-                Featured Work
-              </span>
-              <h2 data-design-text-token="headline-lg" class="section-heading font-headline text-headline-lg-mobile md:text-headline-lg text-balance">
-                Projects Built with Care &amp; Curiosity
-              </h2>
+            <div>
+              <h2 id="projects-heading" class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Projects</h2>
+              <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
             </div>
 
             <!-- Interactive Filter Chips -->
@@ -654,13 +650,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- SECTION 4: SKILLS & EXPERIENCE -->
       <section id="skills" class="bg-light-surface-container py-16 md:py-20 border-t border-light-outline-variant">
         <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-10">
-          <div class="flex flex-col gap-2">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">
-              Skills &amp; Experience
-            </span>
-            <h2 data-design-text-token="headline-lg" class="section-heading font-headline text-headline-lg-mobile md:text-headline-lg text-balance">
-              Hands-On Engineering &amp; Toolkit
-            </h2>
+          <div class="self-end text-left">
+            <h2 class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Skills &amp; Experience</h2>
+            <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -779,12 +771,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="certificates" class="bg-light-surface-container-low py-16 md:py-20 border-t border-light-outline-variant">
         <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-10">
           <div class="flex flex-col gap-2">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">
-              Certificates &amp; Honors
-            </span>
-            <h2 data-design-text-token="headline-lg" class="section-heading font-headline text-headline-lg-mobile md:text-headline-lg text-balance">
-              Scholarships &amp; Verified Credentials
-            </h2>
+            <h2 class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Certificates &amp; Honors</h2>
+            <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -851,12 +839,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div class="lg:col-span-6 flex flex-col gap-6">
               <div class="flex flex-col gap-2">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">
-                  Contact Information
-                </span>
-                <h2 data-design-text-token="headline-lg" class="section-heading font-headline text-headline-lg-mobile md:text-headline-lg text-balance">
-                  Let’s Build Something Bright Together
-                </h2>
+                <h2 class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Contact</h2>
+                <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
                   Open to AI Engineering, Fullstack Web, and Frontend opportunities. Reach out anytime—I’d love to chat about your team or project!
                 </p>
