@@ -328,6 +328,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-6px); }
     }
+    .experience-timeline {
+      position: relative;
+      padding-inline-start: 2.25rem;
+    }
+
+    .experience-timeline::before {
+      content: "";
+      position: absolute;
+      inset: 0.75rem auto 0 0.75rem;
+      border-inline-start: 3px dashed #f5ab30;
+    }
+
+    .experience-milestone { position: relative; }
+    .experience-milestone::before {
+      content: "⚡";
+      position: absolute;
+      left: -2.25rem;
+      width: 1.65rem;
+      text-align: center;
+      background: white;
+    }
+
+    .experience-runner {
+      display: none;
+      position: absolute;
+      z-index: 1;
+      left: -1.5rem;
+      width: 2.3rem;
+      height: 2.4rem;
+      transform: rotate(-90deg);
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .experience-runner {
+        display: block;
+        animation: experience-climb 6s linear infinite;
+      }
+    }
+
+    @keyframes experience-climb {
+      0% { top: calc(100% - 2.4rem); opacity: 0; }
+      8%, 92% { opacity: 1; }
+      100% { top: 0; opacity: 0; }
+    }
+
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-pika-yellow selection:text-light-on-primary-container">
@@ -655,60 +702,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <!-- Timeline Column -->
-            <div class="lg:col-span-6 flex flex-col gap-5">
-              <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">May 2026 – Aug 2026</span>
-                  <span class="rounded-full bg-pika-yellow text-light-on-primary-container px-2.5 py-0.5 font-label text-label-sm">
-                    <span data-design-text-token="label-sm">Internship</span>
-                  </span>
-                </div>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
-                  Frontend Developer Intern — Webie Vietnam
-                </h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Sun Avenue Mai Chí Thọ • Contributed to end-to-end web development across 4 client projects, including e-commerce platform builds, WordPress site rebuilds, QC testing, and handover documentation.
-                </p>
-              </article>
-
-              <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Sep 2024 – Feb 2025</span>
-                  <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">
-                    <span data-design-text-token="label-sm">Germany</span>
-                  </span>
-                </div>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
-                  Double Degree in Computer Science — Frankfurt UAS
-                </h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Frankfurt University of Applied Sciences • Awarded DAAD Scholarship for Study-Stay in Germany (WS 2024/25) as part of the binational Computer Science program.
-                </p>
-              </article>
-
-              <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Jul 2021 – Aug 2026</span>
-                  <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">
-                    <span data-design-text-token="label-sm">GPA 8.1 / 10</span>
-                  </span>
-                </div>
-
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Vietnamese-German University • Organized university events, guided prospective students, and coordinated alumni-student networking programs.
-                </p>
-              </article>
+            <div class="lg:col-span-6 rounded-3xl border-[3px] border-[#392e1e] bg-white p-5 shadow-[0_6px_0_#ead785] sm:p-7">
+              <h3 class="mb-6 flex items-center gap-2 font-title text-2xl font-extrabold text-light-on-surface"><span aria-hidden="true">🎒</span> Experience</h3>
+              <div class="experience-timeline">
+                <img class="experience-runner object-contain" src="./src/assets/pikachu-running.gif" alt="">
+                <ol class="grid gap-6">
+                  <li class="experience-milestone">
+                    <p class="font-label text-label-lg text-light-primary">May 2026 – Aug 2026</p>
+                    <h4 class="mt-1 font-title text-lg font-bold text-light-on-surface">Frontend Developer Intern</h4>
+                    <p class="mt-1 font-body text-body-md text-light-on-surface-variant">Webie Vietnam · Contributed to four client projects, including e-commerce development, WordPress rebuilds, QC testing, and handover documentation.</p>
+                  </li>
+                  <li class="experience-milestone">
+                    <p class="font-label text-label-lg text-light-primary">Jul 2021 – Aug 2026</p>
+                    <h4 class="mt-1 font-title text-lg font-bold text-light-on-surface">University Activities · VGU</h4>
+                    <p class="mt-1 font-body text-body-md text-light-on-surface-variant">Organized university events, guided prospective students, and coordinated alumni–student networking programs.</p>
+                  </li>
+                  <li class="experience-milestone">
+                    <p class="font-label text-label-lg text-light-primary">Sep 2024 – Feb 2025</p>
+                    <h4 class="mt-1 font-title text-lg font-bold text-light-on-surface">Study Stay in Germany</h4>
+                    <p class="mt-1 font-body text-body-md text-light-on-surface-variant">Frankfurt University of Applied Sciences · Double Degree in Computer Science, supported by a DAAD scholarship.</p>
+                  </li>
+                </ol>
+              </div>
             </div>
 
             <!-- Skills Matrix Column -->
-            <div class="lg:col-span-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 md:p-8 flex flex-col gap-6">
+            <div class="lg:col-span-6 min-w-0 rounded-3xl border-[3px] border-[#392e1e] bg-white p-5 shadow-[0_6px_0_#ead785] sm:p-7 flex flex-col gap-6">
+              <h3 class="flex items-center gap-2 font-title text-2xl font-extrabold text-light-on-surface"><span aria-hidden="true">⚡</span> Skills</h3>
               <div class="flex flex-col gap-3">
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
                   <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">neurology</span>
                   <span>AI &amp; Machine Learning</span>
-                </h3>
+                </h4>
                 <div class="flex flex-wrap gap-2">
                   <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">NLP &amp; LLMs</span>
                   <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Transformers</span>
@@ -721,10 +748,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <div class="flex flex-col gap-3">
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
                   <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">web</span>
                   <span>Frontend Engineering</span>
-                </h3>
+                </h4>
                 <div class="flex flex-wrap gap-2">
                   <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">ReactJS</span>
                   <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Next.js</span>
@@ -737,10 +764,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <div class="flex flex-col gap-3">
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
                   <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">database</span>
                   <span>Backend, Databases &amp; Languages</span>
-                </h3>
+                </h4>
                 <div class="flex flex-wrap gap-2">
                   <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Python</span>
                   <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Java</span>
@@ -754,10 +781,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
-                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
                   <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">favorite</span>
                   <span>Soft Skills &amp; Strengths</span>
-                </h3>
+                </h4>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
                   Teamwork • Time Management • Adaptability • Problem-Solving • Cross-Cultural Collaboration
                 </p>
