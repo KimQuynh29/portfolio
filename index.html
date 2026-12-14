@@ -400,6 +400,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     .contact-card { min-height: 5rem; }
+    .contact-layout { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+    .contact-columns { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; max-width: 70rem; margin: 2rem auto 0; }
+    .contact-pikachu { width: min(100%, 420px); height: auto; display: block; margin-inline: auto; }
+    .contact-email { grid-column: 1 / -1; }
+    .contact-half { grid-column: span 3; }
+    .contact-social { grid-column: span 2; }
+    .contact-card { min-width: 0; padding: 1.25rem 1.5rem; border-radius: 1.25rem; }
+    .contact-card-label { font-size: .95rem; font-weight: 600; color: #855300; }
+    .contact-card-value { font-size: clamp(0.8rem, 1.5vw, 1rem); font-weight: 600; color: #1d1a16; }
+    .contact-icon { width: 3rem; height: 3rem; }
+    .contact-section-title { grid-column: 1 / -1; margin: 1rem 0 0; color: #855300; font-size: 1.1rem; font-weight: 600; }
+    @media (max-width: 740px) {
+      .contact-columns { grid-template-columns: 1fr; }
+      .contact-pikachu { width: min(75%, 300px); }
+      .contact-half { grid-column: span 3; }
+      .contact-social { grid-column: span 3; }
+    }
+    @media (max-width: 520px) {
+      .contact-half, .contact-social { grid-column: 1 / -1; }
+      .contact-card { padding: 1rem; }
+    }
     .contact-icon-image { background: transparent; }
     .contact-icon-image img { display: block; width: 1.9rem; height: auto; }
     .contact-icon-linkedin img { width: 2.5rem; }
@@ -535,11 +556,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <figure class="m-0 min-w-0 lg:col-span-5">
             <svg class="about-portrait" width="760" height="1190" viewBox="375 955 760 1190" role="img" aria-label="Portrait of Huỳnh Thị Kim Quỳnh">
-              <image href="./src/assets/about.png" width="1706" height="2560"/>
+              <image href="./src/assets/about-transparent.png" width="1706" height="2560"/>
             </svg>
-<!--            <figcaption class="mt-3 text-center font-label text-label-sm text-light-on-surface-variant">-->
-<!--              Long An, Vietnam → Frankfurt, Germany-->
-<!--            </figcaption>-->
+            <!--            <figcaption class="mt-3 text-center font-label text-label-sm text-light-on-surface-variant">-->
+            <!--              Long An, Vietnam → Frankfurt, Germany-->
+            <!--            </figcaption>-->
           </figure>
           <div class="min-w-0 lg:col-span-7">
             <h2 id="about-heading" class="section-heading font-headline text-4xl md:text-5xl font-extrabold">About Me</h2>
@@ -618,9 +639,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
             <!-- Project 1: Clinical Diagnosis LMM -->
-            <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
                   <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrD9RJxm3rMpy_-7p6SEVDvImU8YEt8IatOe29M69pGwcXKEDftptJXDuDe65DZUsr5Q2YbhHLmHCc4cY9ktZvD2doUuA1ijORVNkbEiPjjXjMpoShJfkWCDYL0uWvAwvNEq2EtL6dcfl2xN5PjPiclKNkQ50EAPTX8osZcjqedppwMW1i_TRfv3SBC7MD6OqQPf35Mwz-jWNnWtOVW7cutknYyewLKHGEjYTtm2JnxHpCX1C0TOiRf2eeBI9MU" alt="Multimodal Clinical Diagnosis AI pipeline illustration" class="w-full h-full object-cover">
@@ -633,6 +654,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </span>
                   </div>
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                    <a href="/projects/clinical-diagnosis/" class="absolute inset-0 z-10 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" aria-label="View Large Multimodal Models for Clinical Diagnosis project"></a>
                     Large Multimodal Models for Clinical Diagnosis
                   </h3>
                 </header>
@@ -649,7 +671,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Project 2: AI Resume Screening -->
-            <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
                   <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrBmC-3iahl-hBb4gvjp6tkxTtEGzvHKZju8tcpQOX4_Z8Wpf3kdK8EzK_hsi3xLBEOSA0g3KQ55vG-ToswfYlIAyJvE4JlzyyMeBlrf4puaBOwtLASWXzZCgWeLGGqYKPwJprgvwDzSTass7oOT3QhipgPqtb35dGssQXPe7l7OiVvNzbkkosyNiMG69VRB59jPT2CQQyRe3zgBev5jfaAiwUCjlRgZxM0ufCuHZHXpRTTMCIj4YkX6eyiI" alt="AI-Powered Resume Screening Assistant semantic matching illustration" class="w-full h-full object-cover">
@@ -662,6 +684,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </span>
                   </div>
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                    <a href="/projects/resume-screening/" class="absolute inset-0 z-10 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" aria-label="View AI-Powered Resume Screening Assistant project"></a>
                     AI-Powered Resume Screening Assistant
                   </h3>
                 </header>
@@ -678,7 +701,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Project 3: CAMWA -->
-            <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
                   <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrA9Pltw1VzZbl8OgB1cKWRWPbPDj5DTnaAvSj8sO0g9yNcl2W9ihcXPpU8B8td3j13-M06-GpvcRBSKcwaBNOu1lg4zgmXb0YwVJ8YlraF1U1Vwsg5_6z8oFkuA5pDV1tIS29Jl6mO-AdHk_ff_oXswyXfWRzsiPzh8qz68UTMeY5gxkHT_upsNNL6JMAc5jFqk_stil9QMc3ibQAT_9o72lRnqxF1CpFG5FOSa2X1yk2X8WblDiq5LEIg" alt="Class Attendance Management Website CAMWA illustration" class="w-full h-full object-cover">
@@ -691,6 +714,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </span>
                   </div>
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                    <a href="/projects/camwa/" class="absolute inset-0 z-10 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" aria-label="View Class Attendance Management Website project"></a>
                     Class Attendance Management Website (CAMWA)
                   </h3>
                 </header>
@@ -707,7 +731,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Project 4: Sport Hall Booking -->
-            <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
                   <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrAadyDPgIxywSczaRSZWItfXexCrTEk8rW76YaHq1k0PotOuiKKONrEK_ENRfFDJRxTRaHbee2_Ex8EYxGg8JwP5lZL6hKdsPyThXGQG8CG8zzUsua55Zch-aHnpLRjta-oDLgsAJipat1BlyocnOggnFVfZ_XdRsttzWrHPdXcUxkimy7lRKb8vzY2vOm7NAkpofjZ8ZzF5fOsCON_igZistZ4bnoOJ7EBaoGruLLbuis7XO5-jnWSg2z61Q" alt="Sport Hall Booking System Website illustration" class="w-full h-full object-cover">
@@ -720,6 +744,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </span>
                   </div>
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                    <a href="/projects/sport-hall-booking/" class="absolute inset-0 z-10 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" aria-label="View Sport Hall Booking System Website project"></a>
                     Sport Hall Booking System Website
                   </h3>
                 </header>
@@ -741,9 +766,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- SECTION 4: SKILLS & EXPERIENCE -->
       <section id="skills" class="bg-light-surface-container py-16 md:py-20 border-t border-light-outline-variant">
         <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-10">
-          <div class="self-end text-left">
-            <h2 class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Skills &amp; Experience</h2>
-            <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
+          <div>
+            <h2 class="section-heading text-center font-headline text-4xl md:text-5xl font-extrabold">Skills &amp; Experience</h2>
+            <div class="mt-4 mx-auto h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -907,30 +932,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- SECTION 6: CONTACT INFORMATION -->
       <section id="contact" aria-labelledby="contact-heading" class="bg-light-surface py-16 md:py-20 border-t border-light-outline-variant">
         <div class="max-w-6xl mx-auto px-page-margin">
-          <h2 id="contact-heading" class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Contact</h2>
-          <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
-<!--          <p class="mt-5 max-w-2xl font-body text-body-md text-light-on-surface-variant">Open to AI Engineering, Fullstack Web, and Frontend opportunities. Reach out anytime—I’d love to chat about your team or project!</p>-->
-          <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div class="grid gap-4 content-start">
-            <button type="button" id="copy-email-btn" class="contact-card flex w-full items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-left text-light-on-surface">
+          <h2 id="contact-heading" class="section-heading text-center font-headline text-4xl md:text-5xl font-extrabold">Contact Me</h2>
+          <div class="mt-4 mx-auto h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
+          <div class="contact-columns">
+          <div class="contact-layout">
+            <button type="button" id="copy-email-btn" class="contact-card contact-email flex w-full items-center gap-4 border border-light-outline-variant bg-white text-left text-light-on-surface">
               <span class="contact-icon contact-icon-image" aria-hidden="true"><img src="./src/assets/gmail-icon-transparent.png" width="30" height="23" alt=""></span>
-              <span class="min-w-0"><span class="block font-label text-label-sm text-light-primary">Email</span><span id="copy-email-label" class="block break-words font-body">10421053@student.vgu.edu.vn</span></span>
+              <span class="min-w-0"><span class="contact-card-label block font-label">Email</span><span id="copy-email-label" class="contact-card-value block break-words font-body">10421053@student.vgu.edu.vn</span></span><span class="ml-auto" aria-hidden="true">↗</span>
             </button>
-            <a href="tel:0944499310" class="contact-card flex w-full items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-left text-light-on-surface">
+            <a href="tel:0944499310" class="contact-card contact-half flex w-full items-center gap-4 border border-light-outline-variant bg-white text-left text-light-on-surface">
               <span class="contact-icon material-symbols-outlined" aria-hidden="true">call</span>
-              <span class="min-w-0"><span class="block font-label text-label-sm text-light-primary">Phone</span><span  class="block break-words font-body">0944 499 310</span></span>
+              <span class="min-w-0"><span class="contact-card-label block font-label">Phone</span><span class="contact-card-value block break-words font-body">0944 499 310</span></span>
             </a>
-            <div  class="contact-card flex w-full items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-left text-light-on-surface">
+            <div class="contact-card contact-half flex w-full items-center gap-4 border border-light-outline-variant bg-white text-left text-light-on-surface">
               <span class="contact-icon material-symbols-outlined" aria-hidden="true">location_on</span>
-              <span class="min-w-0"><span class="block font-label text-label-sm text-light-primary">Location</span><span  class="block break-words font-body">Long An, Vietnam</span></span>
+              <span class="min-w-0"><span class="contact-card-label block font-label">Location</span><span class="contact-card-value block break-words font-body">Ho Chi Minh</span></span>
             </div>
-            </div>
-            <div class="grid gap-4 content-start">
-<!--              <h3 class="font-title text-xl font-bold text-light-on-surface">Connect with me</h3>-->
-            <a href="https://www.linkedin.com/in/kimquynh29" target="_blank" rel="noopener noreferrer" class="contact-card flex items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-light-on-surface"><span class="contact-icon contact-icon-image contact-icon-linkedin" aria-hidden="true"><img src="./src/assets/linkedin-icon-transparent.png" width="40" height="40" alt=""></span><span class="font-title font-semibold">LinkedIn</span><span class="ml-auto" aria-hidden="true">↗</span></a>
-            <a href="https://github.com/KimQuynh29" target="_blank" rel="noopener noreferrer" class="contact-card flex items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-light-on-surface"><span class="contact-icon contact-icon-image contact-icon-github" aria-hidden="true"><img src="./src/assets/github-icon-transparent.png" width="44" height="44" alt=""></span><span class="font-title font-semibold">GitHub</span><span class="ml-auto" aria-hidden="true">↗</span></a>
-              <a href="https://www.facebook.com/profile.php?id=100015020886168" target="_blank" rel="noopener noreferrer" class="contact-card flex items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-light-on-surface"><span class="contact-icon contact-icon-image contact-icon-facebook" aria-hidden="true"><img src="./src/assets/facebook-icon-transparent.png" width="40" height="40" alt=""></span><span class="font-title font-semibold">Facebook</span><span class="ml-auto" aria-hidden="true">↗</span></a>
-            </div>
+            <h3 class="contact-section-title">Social Profiles</h3>
+            <a href="https://www.linkedin.com/in/kimquynh29" target="_blank" rel="noopener noreferrer" class="contact-card contact-social flex items-center gap-4 border border-light-outline-variant bg-white text-light-on-surface"><span class="contact-icon contact-icon-image contact-icon-linkedin" aria-hidden="true"><img src="./src/assets/linkedin-icon-transparent.png" width="40" height="40" alt=""></span><span class="font-title font-semibold">LinkedIn</span><span class="ml-auto" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/KimQuynh29" target="_blank" rel="noopener noreferrer" class="contact-card contact-social flex items-center gap-4 border border-light-outline-variant bg-white text-light-on-surface"><span class="contact-icon contact-icon-image contact-icon-github" aria-hidden="true"><img src="./src/assets/github-icon-transparent.png" width="44" height="44" alt=""></span><span class="font-title font-semibold">GitHub</span><span class="ml-auto" aria-hidden="true">↗</span></a>
+            <a href="https://www.facebook.com/profile.php?id=100015020886168" target="_blank" rel="noopener noreferrer" class="contact-card contact-social flex items-center gap-4 border border-light-outline-variant bg-white text-light-on-surface"><span class="contact-icon contact-icon-image contact-icon-facebook" aria-hidden="true"><img src="./src/assets/facebook-icon-transparent.png" width="40" height="40" alt=""></span><span class="font-title font-semibold">Facebook</span><span class="ml-auto" aria-hidden="true">↗</span></a>
+          </div>
+          <div aria-hidden="true"><img class="contact-pikachu" src="./src/assets/contact-pikachu.gif" width="302" height="270" alt=""></div>
           </div>
         </div>
       </section>
