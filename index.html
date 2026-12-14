@@ -375,6 +375,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       100% { top: 0; opacity: 0; }
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 650ms ease, transform 650ms ease;
+      }
+
+      .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .contact-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      background: #831923;
+      color: white;
+      font-size: 1.25rem;
+    }
+
+    .contact-card { min-height: 5rem; }
+    .contact-icon-image { background: transparent; }
+    .contact-icon-image img { display: block; width: 1.9rem; height: auto; }
+    .contact-icon-linkedin img { width: 2.5rem; }
+    .contact-icon-github img { width: 2.75rem; }
+    .contact-icon-facebook img { width: 2.5rem; }
+    a.contact-card:hover, button.contact-card:hover {
+      border-color: #831923;
+      background: #fff1e5;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 0 #ead785;
+    }
+    a.contact-card, button.contact-card {
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    a.contact-card:focus-visible, button.contact-card:focus-visible { outline: 2px solid #831923; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      a.contact-card, button.contact-card { transition: none; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-pika-yellow selection:text-light-on-primary-container">
@@ -471,7 +515,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Hero Illustration -->
           <div class="lg:col-span-5 flex justify-center">
             <div class="relative w-full max-w-md">
-              <img src="./src/assets/hi.png" alt="Portfolio hero illustration" class="block w-full h-auto">
+              <img src="./src/assets/hi.png" alt="Portfolio hero illustration" fetchpriority="high" decoding="async" class="block w-full h-auto">
 <!--              <div class="mt-4 flex items-center justify-between gap-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-5 py-2.5">-->
 <!--                <span class="inline-flex items-center gap-2 font-label text-label-sm text-light-on-surface tabular-nums">-->
 <!--                  <span class="w-2.5 h-2.5 rounded-full bg-pika-yellow border border-light-primary" aria-hidden="true"></span>-->
@@ -579,7 +623,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9RJxm3rMpy_-7p6SEVDvImU8YEt8IatOe29M69pGwcXKEDftptJXDuDe65DZUsr5Q2YbhHLmHCc4cY9ktZvD2doUuA1ijORVNkbEiPjjXjMpoShJfkWCDYL0uWvAwvNEq2EtL6dcfl2xN5PjPiclKNkQ50EAPTX8osZcjqedppwMW1i_TRfv3SBC7MD6OqQPf35Mwz-jWNnWtOVW7cutknYyewLKHGEjYTtm2JnxHpCX1C0TOiRf2eeBI9MU" alt="Multimodal Clinical Diagnosis AI pipeline illustration" class="w-full h-full object-cover">
+                  <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrD9RJxm3rMpy_-7p6SEVDvImU8YEt8IatOe29M69pGwcXKEDftptJXDuDe65DZUsr5Q2YbhHLmHCc4cY9ktZvD2doUuA1ijORVNkbEiPjjXjMpoShJfkWCDYL0uWvAwvNEq2EtL6dcfl2xN5PjPiclKNkQ50EAPTX8osZcjqedppwMW1i_TRfv3SBC7MD6OqQPf35Mwz-jWNnWtOVW7cutknYyewLKHGEjYTtm2JnxHpCX1C0TOiRf2eeBI9MU" alt="Multimodal Clinical Diagnosis AI pipeline illustration" class="w-full h-full object-cover">
                 </div>
                 <header class="flex flex-col gap-1">
                   <div class="flex items-center justify-between gap-2">
@@ -608,7 +652,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmC-3iahl-hBb4gvjp6tkxTtEGzvHKZju8tcpQOX4_Z8Wpf3kdK8EzK_hsi3xLBEOSA0g3KQ55vG-ToswfYlIAyJvE4JlzyyMeBlrf4puaBOwtLASWXzZCgWeLGGqYKPwJprgvwDzSTass7oOT3QhipgPqtb35dGssQXPe7l7OiVvNzbkkosyNiMG69VRB59jPT2CQQyRe3zgBev5jfaAiwUCjlRgZxM0ufCuHZHXpRTTMCIj4YkX6eyiI" alt="AI-Powered Resume Screening Assistant semantic matching illustration" class="w-full h-full object-cover">
+                  <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrBmC-3iahl-hBb4gvjp6tkxTtEGzvHKZju8tcpQOX4_Z8Wpf3kdK8EzK_hsi3xLBEOSA0g3KQ55vG-ToswfYlIAyJvE4JlzyyMeBlrf4puaBOwtLASWXzZCgWeLGGqYKPwJprgvwDzSTass7oOT3QhipgPqtb35dGssQXPe7l7OiVvNzbkkosyNiMG69VRB59jPT2CQQyRe3zgBev5jfaAiwUCjlRgZxM0ufCuHZHXpRTTMCIj4YkX6eyiI" alt="AI-Powered Resume Screening Assistant semantic matching illustration" class="w-full h-full object-cover">
                 </div>
                 <header class="flex flex-col gap-1">
                   <div class="flex items-center justify-between gap-2">
@@ -637,7 +681,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9Pltw1VzZbl8OgB1cKWRWPbPDj5DTnaAvSj8sO0g9yNcl2W9ihcXPpU8B8td3j13-M06-GpvcRBSKcwaBNOu1lg4zgmXb0YwVJ8YlraF1U1Vwsg5_6z8oFkuA5pDV1tIS29Jl6mO-AdHk_ff_oXswyXfWRzsiPzh8qz68UTMeY5gxkHT_upsNNL6JMAc5jFqk_stil9QMc3ibQAT_9o72lRnqxF1CpFG5FOSa2X1yk2X8WblDiq5LEIg" alt="Class Attendance Management Website CAMWA illustration" class="w-full h-full object-cover">
+                  <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrA9Pltw1VzZbl8OgB1cKWRWPbPDj5DTnaAvSj8sO0g9yNcl2W9ihcXPpU8B8td3j13-M06-GpvcRBSKcwaBNOu1lg4zgmXb0YwVJ8YlraF1U1Vwsg5_6z8oFkuA5pDV1tIS29Jl6mO-AdHk_ff_oXswyXfWRzsiPzh8qz68UTMeY5gxkHT_upsNNL6JMAc5jFqk_stil9QMc3ibQAT_9o72lRnqxF1CpFG5FOSa2X1yk2X8WblDiq5LEIg" alt="Class Attendance Management Website CAMWA illustration" class="w-full h-full object-cover">
                 </div>
                 <header class="flex flex-col gap-1">
                   <div class="flex items-center justify-between gap-2">
@@ -666,7 +710,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAadyDPgIxywSczaRSZWItfXexCrTEk8rW76YaHq1k0PotOuiKKONrEK_ENRfFDJRxTRaHbee2_Ex8EYxGg8JwP5lZL6hKdsPyThXGQG8CG8zzUsua55Zch-aHnpLRjta-oDLgsAJipat1BlyocnOggnFVfZ_XdRsttzWrHPdXcUxkimy7lRKb8vzY2vOm7NAkpofjZ8ZzF5fOsCON_igZistZ4bnoOJ7EBaoGruLLbuis7XO5-jnWSg2z61Q" alt="Sport Hall Booking System Website illustration" class="w-full h-full object-cover">
+                  <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrAadyDPgIxywSczaRSZWItfXexCrTEk8rW76YaHq1k0PotOuiKKONrEK_ENRfFDJRxTRaHbee2_Ex8EYxGg8JwP5lZL6hKdsPyThXGQG8CG8zzUsua55Zch-aHnpLRjta-oDLgsAJipat1BlyocnOggnFVfZ_XdRsttzWrHPdXcUxkimy7lRKb8vzY2vOm7NAkpofjZ8ZzF5fOsCON_igZistZ4bnoOJ7EBaoGruLLbuis7XO5-jnWSg2z61Q" alt="Sport Hall Booking System Website illustration" class="w-full h-full object-cover">
                 </div>
                 <header class="flex flex-col gap-1">
                   <div class="flex items-center justify-between gap-2">
@@ -707,7 +751,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="lg:col-span-6 rounded-3xl border-[3px] border-[#392e1e] bg-white p-5 shadow-[0_6px_0_#ead785] sm:p-7">
               <h3 class="mb-6 flex items-center gap-2 font-title text-2xl font-extrabold text-light-on-surface"><span aria-hidden="true">🎒</span> Experience</h3>
               <div class="experience-timeline">
-                <img class="experience-runner object-contain" src="./src/assets/pikachu-running.gif" alt="">
+                <img loading="lazy" decoding="async" class="experience-runner object-contain" src="./src/assets/pikachu-running.gif" alt="">
                 <ol class="grid gap-6">
                   <li class="experience-milestone">
                     <p class="font-label text-label-lg text-light-primary">May 2026 – Aug 2026</p>
@@ -861,94 +905,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- SECTION 6: CONTACT INFORMATION -->
-      <section id="contact" class="bg-light-surface py-16 md:py-20 border-t border-light-outline-variant">
+      <section id="contact" aria-labelledby="contact-heading" class="bg-light-surface py-16 md:py-20 border-t border-light-outline-variant">
         <div class="max-w-6xl mx-auto px-page-margin">
-          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div class="lg:col-span-6 flex flex-col gap-6">
-              <div class="flex flex-col gap-2">
-                <h2 class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Contact</h2>
-                <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
-                  Open to AI Engineering, Fullstack Web, and Frontend opportunities. Reach out anytime—I’d love to chat about your team or project!
-                </p>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <button type="button" id="copy-email-btn" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-1 transition-colors duration-state-change ease-state-change hover:border-light-primary">
-                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
-                    <span data-design-text-token="label-sm">Email (Click to Copy)</span>
-                  </span>
-                  <span id="copy-email-label" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface truncate">
-                    10421053@student.vgu.edu.vn
-                  </span>
-                </button>
-
-                <a href="tel:0944499310" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-1 transition-colors duration-state-change ease-state-change hover:border-light-primary">
-                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
-                    <span data-design-text-token="label-sm">Phone</span>
-                  </span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">
-                    0944 499 310
-                  </span>
-                </a>
-
-                <a href="https://github.com/KimQuynh29" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-1 transition-colors duration-state-change ease-state-change hover:border-light-primary">
-                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
-                    <span data-design-text-token="label-sm">GitHub</span>
-                  </span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
-                    github.com/KimQuynh29
-                  </span>
-                </a>
-
-                <a href="https://www.linkedin.com/in/kimquynh29" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-1 transition-colors duration-state-change ease-state-change hover:border-light-primary">
-                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
-                    <span data-design-text-token="label-sm">LinkedIn • Long An, VN</span>
-                  </span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
-                    linkedin.com/in/kimquynh29
-                  </span>
-                </a>
-              </div>
+          <h2 id="contact-heading" class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Contact</h2>
+          <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
+<!--          <p class="mt-5 max-w-2xl font-body text-body-md text-light-on-surface-variant">Open to AI Engineering, Fullstack Web, and Frontend opportunities. Reach out anytime—I’d love to chat about your team or project!</p>-->
+          <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div class="grid gap-4 content-start">
+            <button type="button" id="copy-email-btn" class="contact-card flex w-full items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-left text-light-on-surface">
+              <span class="contact-icon contact-icon-image" aria-hidden="true"><img src="./src/assets/gmail-icon-transparent.png" width="30" height="23" alt=""></span>
+              <span class="min-w-0"><span class="block font-label text-label-sm text-light-primary">Email</span><span id="copy-email-label" class="block break-words font-body">10421053@student.vgu.edu.vn</span></span>
+            </button>
+            <a href="tel:0944499310" class="contact-card flex w-full items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-left text-light-on-surface">
+              <span class="contact-icon material-symbols-outlined" aria-hidden="true">call</span>
+              <span class="min-w-0"><span class="block font-label text-label-sm text-light-primary">Phone</span><span  class="block break-words font-body">0944 499 310</span></span>
+            </a>
+            <div  class="contact-card flex w-full items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-left text-light-on-surface">
+              <span class="contact-icon material-symbols-outlined" aria-hidden="true">location_on</span>
+              <span class="min-w-0"><span class="block font-label text-label-sm text-light-primary">Location</span><span  class="block break-words font-body">Long An, Vietnam</span></span>
             </div>
-
-            <!-- Interactive Quick Message Form -->
-            <form id="contact-form" class="lg:col-span-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
-              <div class="flex flex-col gap-1.5">
-                <label for="sender-name" class="font-label text-label-lg text-light-on-surface">
-                  <span data-design-text-token="label-lg">Your Name</span>
-                </label>
-                <input id="sender-name" type="text" required placeholder="Minh Nguyen" class="rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-light-primary">
-              </div>
-
-              <div class="flex flex-col gap-1.5">
-                <label for="sender-email" class="font-label text-label-lg text-light-on-surface">
-                  <span data-design-text-token="label-lg">Email Address</span>
-                </label>
-                <input id="sender-email" type="email" required placeholder="hello@company.com" class="rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-light-primary">
-              </div>
-
-              <div class="flex flex-col gap-1.5">
-                <label for="sender-message" class="font-label text-label-lg text-light-on-surface">
-                  <span data-design-text-token="label-lg">Message</span>
-                </label>
-                <textarea id="sender-message" rows="3" required placeholder="Let&#39;s talk about an AI or Fullstack opportunity..." class="rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-light-primary"></textarea>
-              </div>
-
-              <div class="flex items-center justify-between gap-4 pt-1">
-                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-                  <span data-design-text-token="label-lg">Send Message</span>
-                </button>
-                <span id="form-status" class="hidden font-label text-label-sm text-light-primary" role="status">
-                  This form is a preview. Please use the email option to get in touch.
-                </span>
-              </div>
-            </form>
+            </div>
+            <div class="grid gap-4 content-start">
+<!--              <h3 class="font-title text-xl font-bold text-light-on-surface">Connect with me</h3>-->
+            <a href="https://www.linkedin.com/in/kimquynh29" target="_blank" rel="noopener noreferrer" class="contact-card flex items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-light-on-surface"><span class="contact-icon contact-icon-image contact-icon-linkedin" aria-hidden="true"><img src="./src/assets/linkedin-icon-transparent.png" width="40" height="40" alt=""></span><span class="font-title font-semibold">LinkedIn</span><span class="ml-auto" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/KimQuynh29" target="_blank" rel="noopener noreferrer" class="contact-card flex items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-light-on-surface"><span class="contact-icon contact-icon-image contact-icon-github" aria-hidden="true"><img src="./src/assets/github-icon-transparent.png" width="44" height="44" alt=""></span><span class="font-title font-semibold">GitHub</span><span class="ml-auto" aria-hidden="true">↗</span></a>
+              <a href="https://www.facebook.com/profile.php?id=100015020886168" target="_blank" rel="noopener noreferrer" class="contact-card flex items-center gap-4 rounded-2xl border border-light-outline-variant bg-white px-5 py-4 text-light-on-surface"><span class="contact-icon contact-icon-image contact-icon-facebook" aria-hidden="true"><img src="./src/assets/facebook-icon-transparent.png" width="40" height="40" alt=""></span><span class="font-title font-semibold">Facebook</span><span class="ml-auto" aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
       </section>
@@ -978,6 +960,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
+      const revealTargets = document.querySelectorAll(
+        'main > section:not(#home) h2, main > section:not(#home) h3, ' +
+        'main > section:not(#home) p, main > section:not(#home) article, ' +
+        'main > section:not(#home) li, main > section:not(#home) figure'
+      );
+      if ('IntersectionObserver' in window &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px 40px 0px' });
+        revealTargets.forEach((element) => {
+          element.classList.add('scroll-reveal');
+          revealObserver.observe(element);
+        });
+      }
+
       const siteHeader = document.querySelector('.site-header');
       const siteNav = document.querySelector('.site-nav');
       const navLine = siteNav.querySelector('.site-nav-line');
