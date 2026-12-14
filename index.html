@@ -319,6 +319,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       margin-inline: auto;
       mix-blend-mode: multiply;
     }
+    .certificate-card { border: 1px solid #d8c3ad; border-radius: 1.25rem; background: white; overflow: hidden; }
+    .certificate-card summary { display: flex; align-items: center; gap: 1rem; min-height: 6rem; padding: 1.25rem; cursor: pointer; list-style: none; font-weight: 700; }
+    .certificate-card summary::-webkit-details-marker { display: none; }
+    .certificate-card summary:focus-visible { outline: 2px solid #831923; outline-offset: -4px; }
+    .certificate-icon { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: #831923; color: white; }
+    .certificate-chevron { margin-left: auto; transition: transform 180ms ease; }
+    .certificate-card[open] .certificate-chevron { transform: rotate(180deg); }
+    .certificate-content { padding: 0 1.25rem 1.25rem; color: #584c3d; }
+    .certificate-content p + p { margin-top: .5rem; }
+    @media (prefers-reduced-motion: reduce) { .certificate-chevron { transition: none; } }
 
     @media (prefers-reduced-motion: no-preference) {
       .about-portrait { animation: about-portrait-float 3.5s ease-in-out infinite; }
@@ -866,65 +876,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- SECTION 5: CERTIFICATES & HONORS -->
       <section id="certificates" class="bg-light-surface-container-low py-16 md:py-20 border-t border-light-outline-variant">
         <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-10">
-          <div class="flex flex-col gap-2">
-            <h2 class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Certificates &amp; Honors</h2>
-            <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
+          <div>
+            <h2 class="section-heading text-center font-headline text-4xl md:text-5xl font-extrabold">Certificates &amp; Honors</h2>
+            <div class="mt-4 mx-auto h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
-              <div class="flex flex-col gap-3">
-                <div class="w-11 h-11 rounded-full bg-pika-yellow text-light-on-primary-container flex items-center justify-center">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>
-                </div>
-                <header class="flex flex-col gap-1">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">DAAD Study-Stay Scholarship</h3>
-                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">WS 2024/25 • Germany</p>
-                </header>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Merit scholarship awarded by the German Academic Exchange Service for Double Degree Computer Science study in Frankfurt.
-                </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+            <details class="certificate-card">
+              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">workspace_premium</span><span>DAAD Study-Stay Scholarship</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
+              <div class="certificate-content">
+                <p class="font-label text-light-primary">WS 2024/25 • Germany</p>
+                <p>Merit scholarship awarded by the German Academic Exchange Service for Double Degree Computer Science study in Frankfurt.</p>
+                <p class="font-label">Frankfurt UAS</p>
               </div>
-              <footer class="pt-2">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Frankfurt UAS</span>
-              </footer>
-            </article>
-
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
-              <div class="flex flex-col gap-3">
-                <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">translate</span>
-                </div>
-                <header class="flex flex-col gap-1">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">IELTS Academic 6.0</h3>
-                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">English Proficiency</p>
-                </header>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Certified academic and professional English fluency for international engineering teams, documentation, and technical research.
-                </p>
+            </details>
+            <details class="certificate-card">
+              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">translate</span><span>IELTS Academic 6.0</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
+              <div class="certificate-content">
+                <p class="font-label text-light-primary">English Proficiency</p>
+                <p>Certified academic and professional English fluency for international engineering teams, documentation, and technical research.</p>
+                <p class="font-label">Verified Language Level</p>
               </div>
-              <footer class="pt-2">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Verified Language Level</span>
-              </footer>
-            </article>
-
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
-              <div class="flex flex-col gap-3">
-                <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
-                </div>
-                <header class="flex flex-col gap-1">
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Double Degree CS Honors</h3>
-                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">GPA 8.1 VN / 2.1 DE</p>
-                </header>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Strong academic standing across binational Computer Science Engineering coursework at VGU and Frankfurt University of Applied Sciences.
-                </p>
+            </details>
+            <details class="certificate-card">
+              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">school</span><span>Double Degree CS Honors</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
+              <div class="certificate-content">
+                <p class="font-label text-light-primary">GPA 8.1 VN / 2.1 DE</p>
+                <p>Strong academic standing across binational Computer Science Engineering coursework at VGU and Frankfurt University of Applied Sciences.</p>
+                <p class="font-label">2021 – 2026</p>
               </div>
-              <footer class="pt-2">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">2021 – 2026</span>
-              </footer>
-            </article>
+            </details>
           </div>
         </div>
       </section>
