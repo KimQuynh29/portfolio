@@ -419,6 +419,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       line-height: 1.2;
       white-space: nowrap;
     }
+    .skills-matrix [data-design-text-token="label-sm"] {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.9rem;
+      padding: .3rem .65rem;
+      border-color: #e7bd61;
+      border-radius: 999px;
+      background: #fff3bd;
+      color: #58401e;
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .skills-matrix .flex-wrap { gap: .45rem; }
 
     .experience-runner {
       display: none;
@@ -981,7 +996,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Skills Matrix Column -->
-            <div class="lg:col-span-6 min-w-0 rounded-3xl border-[3px] border-[#392e1e] bg-white p-5 shadow-[0_6px_0_#ead785] sm:p-7 flex flex-col gap-6">
+            <div class="skills-matrix lg:col-span-6 min-w-0 rounded-3xl border-[3px] border-[#392e1e] bg-white p-5 shadow-[0_6px_0_#ead785] sm:p-7 flex flex-col gap-6">
               <h3 class="flex items-center gap-2 font-title text-2xl font-extrabold text-light-on-surface"><span aria-hidden="true">⚡</span> Skills</h3>
               <div class="flex flex-col gap-3">
                 <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
