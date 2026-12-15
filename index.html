@@ -353,14 +353,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       border-inline-start: 3px dashed #f5ab30;
     }
 
+    .experience-list { display: grid; gap: 1rem; }
     .experience-milestone { position: relative; }
     .experience-milestone::before {
       content: "⚡";
       position: absolute;
       left: -2.25rem;
+      top: 1.25rem;
       width: 1.65rem;
       text-align: center;
       background: white;
+    }
+
+    .experience-card {
+      border: 1px solid #d8c3ad;
+      border-radius: 1rem;
+      background: #fffbf6;
+      overflow: hidden;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .experience-card[open] {
+      border-color: #f5ab30;
+      box-shadow: 0 4px 0 rgb(234 215 133 / 55%);
+    }
+
+    .experience-summary {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      min-height: 6.5rem;
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .experience-summary::-webkit-details-marker { display: none; }
+    .experience-summary:focus-visible { outline: 2px solid #831923; outline-offset: -4px; }
+    .experience-summary-copy { min-width: 0; flex: 1; }
+    .experience-chevron { flex: none; color: #584c3d; transition: transform 180ms ease; }
+    .experience-card[open] .experience-chevron { transform: rotate(180deg); }
+    .experience-details {
+      margin: 0 1.1rem;
+      padding: 1rem 0 1.15rem;
+    }
+    .experience-details-list { padding-left: 1.25rem; list-style: disc; }
+    .experience-details-list li + li { margin-top: .45rem; }
+    .experience-skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: 1rem;
+    }
+    .experience-skill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.9rem;
+      padding: .3rem .65rem;
+      border: 1px solid #e7bd61;
+      border-radius: 999px;
+      background: #fff3bd;
+      color: #58401e;
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .experience-runner {
@@ -380,6 +437,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         display: block;
         animation: experience-climb 6s linear infinite;
       }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .experience-card, .experience-chevron { transition: none; }
     }
 
     @keyframes experience-climb {
@@ -790,22 +851,131 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h3 class="mb-6 flex items-center gap-2 font-title text-2xl font-extrabold text-light-on-surface"><span aria-hidden="true">🎒</span> Experience</h3>
               <div class="experience-timeline">
                 <img loading="lazy" decoding="async" class="experience-runner object-contain" src="./src/assets/pikachu-running.gif" alt="">
-                <ol class="grid gap-6">
+                <ol class="experience-list">
                   <li class="experience-milestone">
-                    <p class="font-label text-label-lg text-light-primary">May 2026 – Aug 2026</p>
-                    <h4 class="mt-1 font-title text-lg font-bold text-light-on-surface">Frontend Developer Intern</h4>
-                    <p class="mt-1 font-body text-body-md text-light-on-surface-variant">Webie Vietnam · Contributed to four client projects, including e-commerce development, WordPress rebuilds, QC testing, and handover documentation.</p>
+                    <details class="experience-card">
+                      <summary class="experience-summary">
+                        <span class="experience-summary-copy">
+                          <span class="block font-label text-label-lg text-light-primary">Nov 2026 – Now</span>
+                          <span class="mt-1 block font-title text-lg font-bold text-light-on-surface">Sales Executive <span class="font-normal text-light-on-surface-variant">(Full-time)</span></span>
+                          <span class="mt-1 block font-body text-body-md text-light-on-surface-variant">Nextwaves Industries</span>
+                        </span>
+                        <span class="experience-chevron material-symbols-outlined" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="experience-details">
+                        <ul class="experience-details-list font-body text-body-md text-light-on-surface-variant">
+                          <li>...</li>
+                          <li>...</li>
+                        </ul>
+                      </div>
+                    </details>
                   </li>
                   <li class="experience-milestone">
-                    <p class="font-label text-label-lg text-light-primary">Jul 2021 – Aug 2026</p>
-                    <h4 class="mt-1 font-title text-lg font-bold text-light-on-surface">University Activities · VGU</h4>
-                    <p class="mt-1 font-body text-body-md text-light-on-surface-variant">Organized university events, guided prospective students, and coordinated alumni–student networking programs.</p>
+                    <details class="experience-card">
+                      <summary class="experience-summary">
+                        <span class="experience-summary-copy">
+                          <span class="block font-label text-label-lg text-light-primary">Sep 2026 – Nov 2026</span>
+                          <span class="mt-1 block font-title text-lg font-bold text-light-on-surface">Customer Service Advisor <span class="font-normal text-light-on-surface-variant">(Full-time)</span></span>
+                          <span class="mt-1 block font-body text-body-md text-light-on-surface-variant">Concentrix Vietnam | Etraveli Project</span>
+                        </span>
+                        <span class="experience-chevron material-symbols-outlined" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="experience-details">
+                        <ul class="experience-details-list font-body text-body-md text-light-on-surface-variant">
+                          <li>Assisted customers with flight schedule changes, rescheduling, rebooking, cancellation, or refund requests.</li>
+                          <li>Communicated with customers to understand their needs and resolve issues efficiently while maintaining customer satisfaction.</li>
+                        </ul>
+                        <ul class="experience-skill-list" aria-label="Skills used at Concentrix Vietnam">
+                          <li class="experience-skill">Customer Service</li>
+                          <li class="experience-skill">Customer Relationship Management</li>
+                          <li class="experience-skill">Problem-Solving</li>
+                          <li class="experience-skill">English Communication</li>
+                          <li class="experience-skill">Conflict Resolution</li>
+                          <li class="experience-skill">Time Management</li>
+                        </ul>
+                      </div>
+                    </details>
                   </li>
                   <li class="experience-milestone">
-                    <p class="font-label text-label-lg text-light-primary">Sep 2024 – Feb 2025</p>
-                    <h4 class="mt-1 font-title text-lg font-bold text-light-on-surface">Study Stay in Germany</h4>
-                    <p class="mt-1 font-body text-body-md text-light-on-surface-variant">Frankfurt University of Applied Sciences · Double Degree in Computer Science, supported by a DAAD scholarship.</p>
+                    <details class="experience-card">
+                      <summary class="experience-summary">
+                        <span class="experience-summary-copy">
+                          <span class="block font-label text-label-lg text-light-primary">May 2026 – Aug 2026</span>
+                          <span class="mt-1 block font-title text-lg font-bold text-light-on-surface">Frontend Developer Intern <span class="font-normal text-light-on-surface-variant">(Full-time)</span></span>
+                          <span class="mt-1 block font-body text-body-md text-light-on-surface-variant">Webie Vietnam</span>
+                        </span>
+                        <span class="experience-chevron material-symbols-outlined" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="experience-details">
+                        <ul class="experience-details-list font-body text-body-md text-light-on-surface-variant">
+                          <li>Contributed to end-to-end web development across four projects.</li>
+                          <li>Developed an e-commerce platform.</li>
+                          <li>Rebuilt WordPress websites.</li>
+                          <li>Performed QC testing and prepared handover documentation.</li>
+                        </ul>
+                        <ul class="experience-skill-list" aria-label="Skills used at Webie Vietnam">
+                          <li class="experience-skill">ReactJS</li>
+                          <li class="experience-skill">Next.js</li>
+                          <li class="experience-skill">Tailwind CSS</li>
+                          <li class="experience-skill">RESTful APIs</li>
+                          <li class="experience-skill">WordPress Design</li>
+                        </ul>
+                      </div>
+                    </details>
                   </li>
+                  <li class="experience-milestone">
+                    <details class="experience-card">
+                      <summary class="experience-summary">
+                        <span class="experience-summary-copy">
+                          <span class="block font-label text-label-lg text-light-primary">Mar 2026 – Jun 2026</span>
+                          <span class="mt-1 block font-title text-lg font-bold text-light-on-surface">Web Developer Intern <span class="font-normal text-light-on-surface-variant">(Full-time)</span></span>
+                          <span class="mt-1 block font-body text-body-md text-light-on-surface-variant">VGU | CAMWA Project</span>
+                        </span>
+                        <span class="experience-chevron material-symbols-outlined" aria-hidden="true">expand_more</span>
+                      </summary>
+                      <div class="experience-details">
+                        <ul class="experience-details-list font-body text-body-md text-light-on-surface-variant">
+                          <li>Reviewed and refined the system requirements for Student, Lecturer, and Academic Coordinator roles.</li>
+                          <li>Optimized the database schema and updated the ORM.</li>
+                          <li>Redesigned and implemented the attendance correction request page for Lecturers.</li>
+                          <li>Redesigned and implemented the Lecturer and Academic Coordinator dashboards.</li>
+                          <li>Integrated frontend interfaces for Student, Lecturer, and Academic Coordinator roles with backend APIs and a PostgreSQL database.</li>
+                          <li>Implemented a role-switching function, allowing users with both Lecturer and Academic Coordinator roles to toggle without re-authentication.</li>
+                          <li>Designed and implemented a multi-role attendance correction workflow.</li>
+                          <li>Implemented real-time notifications using WebSocket.</li>
+                        </ul>
+                        <ul class="experience-skill-list" aria-label="Skills used as a Full-stack Web Developer">
+                          <li class="experience-skill">AngularJS</li>
+                          <li class="experience-skill">Node.js</li>
+                          <li class="experience-skill">Express.js</li>
+                          <li class="experience-skill">ReactJS</li>
+                          <li class="experience-skill">Next.js</li>
+                          <li class="experience-skill">Tailwind CSS</li>
+                          <li class="experience-skill">RESTful APIs</li>
+                          <li class="experience-skill">Docker</li>
+                          <li class="experience-skill">Object-Relational Mapping (ORM)</li>
+                        </ul>
+                      </div>
+                    </details>
+                  </li>
+<!--                  <li class="experience-milestone">-->
+<!--                    <details class="experience-card">-->
+<!--                      <summary class="experience-summary">-->
+<!--                        <span class="experience-summary-copy">-->
+<!--                          <span class="block font-label text-label-lg text-light-primary">Sep 2024 – Feb 2025</span>-->
+<!--                          <span class="mt-1 block font-title text-lg font-bold text-light-on-surface">Study Stay in Germany <span class="font-normal text-light-on-surface-variant">(Full-time)</span></span>-->
+<!--                          <span class="mt-1 block font-body text-body-md text-light-on-surface-variant">Frankfurt University of Applied Sciences</span>-->
+<!--                        </span>-->
+<!--                        <span class="experience-chevron material-symbols-outlined" aria-hidden="true">expand_more</span>-->
+<!--                      </summary>-->
+<!--                      <div class="experience-details">-->
+<!--                        <ul class="experience-details-list font-body text-body-md text-light-on-surface-variant">-->
+<!--                          <li>Joined the Double Degree program in Computer Science.</li>-->
+<!--                          <li>Received support from a DAAD scholarship.</li>-->
+<!--                        </ul>-->
+<!--                      </div>-->
+<!--                    </details>-->
+<!--                  </li>-->
                 </ol>
               </div>
             </div>
@@ -813,22 +983,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Skills Matrix Column -->
             <div class="lg:col-span-6 min-w-0 rounded-3xl border-[3px] border-[#392e1e] bg-white p-5 shadow-[0_6px_0_#ead785] sm:p-7 flex flex-col gap-6">
               <h3 class="flex items-center gap-2 font-title text-2xl font-extrabold text-light-on-surface"><span aria-hidden="true">⚡</span> Skills</h3>
-              <div class="flex flex-col gap-3">
-                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
-                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">neurology</span>
-                  <span>AI &amp; Machine Learning</span>
-                </h4>
-                <div class="flex flex-wrap gap-2">
-                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">NLP &amp; LLMs</span>
-                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Transformers</span>
-                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">SBERT</span>
-                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">RAG &amp; Qdrant</span>
-                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Fine-Tuning (QLoRA)</span>
-                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">PyTorch</span>
-                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Scikit-learn</span>
-                </div>
-              </div>
-
               <div class="flex flex-col gap-3">
                 <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
                   <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">web</span>
@@ -859,6 +1013,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">MySQL</span>
                   <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">MongoDB</span>
                   <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">RESTful API &amp; JWT</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">neurology</span>
+                  <span>AI &amp; Machine Learning</span>
+                </h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">NLP &amp; LLMs</span>
+                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Transformers</span>
+                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">SBERT</span>
+                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">RAG &amp; Qdrant</span>
+                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Fine-Tuning (QLoRA)</span>
+                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">PyTorch</span>
+                  <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Scikit-learn</span>
                 </div>
               </div>
 
