@@ -328,6 +328,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .certificate-card[open] .certificate-chevron { transform: rotate(180deg); }
     .certificate-content { padding: 0 1.25rem 1.25rem; color: #584c3d; }
     .certificate-content p + p { margin-top: .5rem; }
+    .certificate-pdf-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; padding: .55rem .9rem; border-radius: .75rem; background: #ffdc60; color: #392e1e; font-weight: 600; text-decoration: none; transition: background-color 180ms ease, transform 180ms ease; }
+    .certificate-pdf-link:hover { background: #ffe47e; transform: translateY(-2px); }
+    .certificate-pdf-link:focus-visible { outline: 2px solid #831923; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .certificate-chevron { transition: none; } }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -883,29 +886,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
             <details class="certificate-card">
-              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">workspace_premium</span><span>DAAD Study-Stay Scholarship</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
+              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">workspace_premium</span><span>DAAD Scholarship</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
               <div class="certificate-content">
-                <p class="font-label text-light-primary">WS 2024/25 • Germany</p>
-                <p>Merit scholarship awarded by the German Academic Exchange Service for Double Degree Computer Science study in Frankfurt.</p>
-                <p class="font-label">Frankfurt UAS</p>
+                <p class="font-label text-light-primary">WS 2024/25</p>
+                <p>The scholarship from the German Academic Exchange Service (DAAD) for Study-Stay in Germany</p>
               </div>
             </details>
             <details class="certificate-card">
               <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">translate</span><span>IELTS Academic 6.0</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
               <div class="certificate-content">
-                <p class="font-label text-light-primary">English Proficiency</p>
-                <p>Certified academic and professional English fluency for international engineering teams, documentation, and technical research.</p>
-                <p class="font-label">Verified Language Level</p>
+                <p class="font-label text-light-primary">Expired 02/2025</p>
+                <p>Verified Language Level - English proficiency</p>
               </div>
             </details>
             <details class="certificate-card">
-              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">school</span><span>Double Degree CS Honors</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
+              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">workspace_premium</span><span>IBM Data Analyst</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
               <div class="certificate-content">
-                <p class="font-label text-light-primary">GPA 8.1 VN / 2.1 DE</p>
-                <p>Strong academic standing across binational Computer Science Engineering coursework at VGU and Frankfurt University of Applied Sciences.</p>
-                <p class="font-label">2021 – 2026</p>
+                <p class="font-label text-light-primary">Credential ID 7ZSXCT6DOJTI</p>
+                <p>Completed 11 IBM Data Analytics courses, gaining hands-on experience in data analysis, visualization, and dashboard creation using Excel, SQL, Python, and Cognos Analytics.</p>
+                <a class="certificate-pdf-link" href="/certificates/ibm-data-analysis.pdf" target="_blank" rel="noopener noreferrer">View Certificate <span aria-hidden="true">↗</span></a>
               </div>
             </details>
+            <!-- Sample cards: replace these with actual certificates and honors. -->
+            <details class="certificate-card">
+              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">workspace_premium</span><span>SAP Foundations of Business Analysis</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
+              <div class="certificate-content">
+                <p class="font-label text-light-primary">Issued Sep 2026</p>
+                <p class="font-label text-light-primary">Credential ID 0LLV241YEVQO</p>
+                <p>Completed SAP’s Foundations of Business Analysis course, developing skills in stakeholder management, strategic thinking, and business analysis tools.</p>
+                <a class="certificate-pdf-link" href="/certificates/sap-foundations-business-analysis.pdf" target="_blank" rel="noopener noreferrer">View Certificate<span aria-hidden="true">↗</span></a>
+              </div>
+            </details>
+<!--            <details class="certificate-card">-->
+<!--              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">workspace_premium</span><span>Sample Certificate</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>-->
+<!--              <div class="certificate-content">-->
+<!--                <p class="font-label text-light-primary">Sample date</p>-->
+<!--                <p>Sample description for a future professional or technical certificate.</p>-->
+<!--              </div>-->
+<!--            </details>-->
+<!--            <details class="certificate-card">-->
+<!--              <summary><span class="certificate-icon material-symbols-outlined" aria-hidden="true">workspace_premium</span><span>Sample Honor</span><span class="certificate-chevron material-symbols-outlined" aria-hidden="true">expand_more</span></summary>-->
+<!--              <div class="certificate-content">-->
+<!--                <p class="font-label text-light-primary">Sample date</p>-->
+<!--                <p>Sample description for a future university or project honor.</p>-->
+<!--              </div>-->
+<!--            </details>-->
           </div>
         </div>
       </section>
