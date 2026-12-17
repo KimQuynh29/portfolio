@@ -112,7 +112,7 @@ globalThis.tailwind.config = {
         'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '400' }],
         'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
         'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['19px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
         'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
         'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
         'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
@@ -341,6 +341,91 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-6px); }
     }
+    #projects .project-card {
+      background-color: #fff;
+      border-width: 2px;
+      border-color: #000;
+      box-shadow: 0 4px 0 #e6ca95, 0 8px 18px rgb(57 46 30 / 8%);
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      #projects .project-card {
+        transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+      }
+
+      #projects .project-card:hover {
+        transform: translateY(-5px) rotate(-0.75deg);
+      }
+    }
+
+    #projects .project-card:hover,
+    #projects .project-card:focus-within {
+      box-shadow: 0 4px 0 #e6ca95, 0 10px 22px rgb(57 46 30 / 13%);
+    }
+
+    #projects .project-card:hover {
+      box-shadow: 0 4px 0 #f1dc7a, 0 10px 22px rgb(241 220 122 / 28%);
+    }
+
+    #projects .project-card,
+    #projects .project-card :not(.project-date) {
+      color: #000;
+    }
+
+    .project-actions {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-top: auto;
+      padding-top: .85rem;
+      border-top: 1px solid #d8c3ad;
+    }
+
+    .project-action {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .875rem;
+      font-weight: 400;
+    }
+
+    #projects .project-card .project-action,
+    #projects .project-card .project-action span {
+      color: #831923;
+    }
+
+    .project-action .material-symbols-outlined {
+      font-size: 1em;
+    }
+
+    .project-card a.project-action { font-weight: 700; }
+
+    #projects .project-card a.project-action:hover,
+    #projects .project-card a.project-action:focus-visible {
+      text-decoration: none;
+    }
+    #projects .project-card a.project-action span {
+      color: inherit;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .project-card a.project-action span { transition: transform 160ms ease; }
+      .project-card a.project-action:hover span,
+      .project-card a.project-action:focus-visible span {
+        transform: translateX(3px);
+      }
+    }
+    a.project-action:focus-visible { outline: 2px solid #855300; outline-offset: 3px; }
+
+    .project-date {
+      font-weight: 600;
+      letter-spacing: 0.1px;
+    }
+
     .experience-timeline {
       position: relative;
       padding-inline-start: 2.25rem;
@@ -708,36 +793,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- SECTION 3: PROJECTS -->
       <section id="projects" aria-labelledby="projects-heading" class="bg-light-surface py-16 md:py-20 border-t border-light-outline-variant">
         <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-10">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <h2 id="projects-heading" class="section-heading font-headline text-4xl md:text-5xl font-extrabold">Projects</h2>
-              <div class="mt-4 h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
-            </div>
+          <div>
+            <h2 id="projects-heading" class="section-heading text-center font-headline text-4xl md:text-5xl font-extrabold">Projects</h2>
+            <div class="mt-4 mx-auto h-1 w-16 rounded-full bg-light-primary" aria-hidden="true"></div>
 
-            <!-- Interactive Filter Chips -->
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
-              <button type="button" data-filter="all" aria-pressed="true" class="project-filter-btn inline-flex items-center gap-1.5 rounded-full bg-pika-yellow text-light-on-primary-container px-4 py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change">
-                <span data-design-text-token="label-lg">All Projects</span>
-              </button>
-              <button type="button" data-filter="ai" aria-pressed="false" class="project-filter-btn inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-4 py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
-                <span data-design-text-token="label-lg">AI &amp; Multimodal</span>
-              </button>
-              <button type="button" data-filter="web" aria-pressed="false" class="project-filter-btn inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-4 py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
-                <span data-design-text-token="label-lg">Fullstack Web</span>
-              </button>
-            </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
-            <!-- Project 1: Clinical Diagnosis LMM -->
-            <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 items-stretch">
+            <!-- Project 1: CAMWA -->
+            <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full">
+              <div class="flex flex-col gap-4">
+                <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
+                  <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrA9Pltw1VzZbl8OgB1cKWRWPbPDj5DTnaAvSj8sO0g9yNcl2W9ihcXPpU8B8td3j13-M06-GpvcRBSKcwaBNOu1lg4zgmXb0YwVJ8YlraF1U1Vwsg5_6z8oFkuA5pDV1tIS29Jl6mO-AdHk_ff_oXswyXfWRzsiPzh8qz68UTMeY5gxkHT_upsNNL6JMAc5jFqk_stil9QMc3ibQAT_9o72lRnqxF1CpFG5FOSa2X1yk2X8WblDiq5LEIg" alt="Class Attendance Management Website CAMWA illustration" class="w-full h-full object-cover">
+                </div>
+                <header class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="project-date font-label text-label-sm text-light-primary">Feb 2026 – Jun 2026</span>
+                    <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Website</span>
+                    </span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                    <a href="/projects/camwa/" class="absolute inset-0 z-10 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" aria-label="View Class Attendance Management Web Application project"></a>
+                    Class Attendance Management Web Application (CAMWA)
+                  </h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Fullstack Developer | 2 Members</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Multi-role academic attendance platform with PostgreSQL schema optimization, role-switching for Lecturer/Coordinator accounts, correction approval workflows, and real-time WebSocket notifications.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">PostgreSQL</span>
+                <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">RESTful API</span>
+                <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">WebSocket</span>
+                <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Multi-Role Auth</span>
+              </div>
+              <footer class="project-actions">
+                <span class="project-action">Private Repository <span class="material-symbols-outlined" aria-hidden="true">lock</span></span>
+                <a class="project-action project-action-detail" href="/projects/camwa/">Detail <span aria-hidden="true">→</span></a>
+              </footer>
+            </article>
+
+            <!-- Project 3: Clinical Diagnosis LMM -->
+            <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
                   <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrD9RJxm3rMpy_-7p6SEVDvImU8YEt8IatOe29M69pGwcXKEDftptJXDuDe65DZUsr5Q2YbhHLmHCc4cY9ktZvD2doUuA1ijORVNkbEiPjjXjMpoShJfkWCDYL0uWvAwvNEq2EtL6dcfl2xN5PjPiclKNkQ50EAPTX8osZcjqedppwMW1i_TRfv3SBC7MD6OqQPf35Mwz-jWNnWtOVW7cutknYyewLKHGEjYTtm2JnxHpCX1C0TOiRf2eeBI9MU" alt="Multimodal Clinical Diagnosis AI pipeline illustration" class="w-full h-full object-cover">
                 </div>
                 <header class="flex flex-col gap-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Jun 2026 – Aug 2026</span>
+                    <span data-design-text-token="label-sm" class="project-date font-label text-label-sm text-light-primary">Jun 2026 – Aug 2026</span>
                     <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">
                       <span data-design-text-token="label-sm">Multimodal AI</span>
                     </span>
@@ -757,17 +863,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">QLoRA</span>
                 <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">RAGAS</span>
               </div>
+              <footer class="project-actions">
+                <span class="project-action" aria-disabled="true" title="Repository link unavailable">Link Repo <span aria-hidden="true">&lt;&gt;</span></span>
+                <a class="project-action project-action-detail" href="/projects/clinical-diagnosis/">Detail <span aria-hidden="true">→</span></a>
+              </footer>
             </article>
 
             <!-- Project 2: AI Resume Screening -->
-            <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <article data-category="ai" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
                   <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrBmC-3iahl-hBb4gvjp6tkxTtEGzvHKZju8tcpQOX4_Z8Wpf3kdK8EzK_hsi3xLBEOSA0g3KQ55vG-ToswfYlIAyJvE4JlzyyMeBlrf4puaBOwtLASWXzZCgWeLGGqYKPwJprgvwDzSTass7oOT3QhipgPqtb35dGssQXPe7l7OiVvNzbkkosyNiMG69VRB59jPT2CQQyRe3zgBev5jfaAiwUCjlRgZxM0ufCuHZHXpRTTMCIj4YkX6eyiI" alt="AI-Powered Resume Screening Assistant semantic matching illustration" class="w-full h-full object-cover">
                 </div>
                 <header class="flex flex-col gap-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Sep 2025 – Feb 2026</span>
+                    <span data-design-text-token="label-sm" class="project-date font-label text-label-sm text-light-primary">Sep 2025 – Feb 2026</span>
                     <span class="rounded-full bg-pika-yellow text-light-on-primary-container px-2.5 py-0.5 font-label text-label-sm tabular-nums">
                       <span data-design-text-token="label-sm">98.4% Recall</span>
                     </span>
@@ -787,47 +897,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Qdrant</span>
                 <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">BM25 / TF-IDF</span>
               </div>
-            </article>
-
-            <!-- Project 3: CAMWA -->
-            <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
-              <div class="flex flex-col gap-4">
-                <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
-                  <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrA9Pltw1VzZbl8OgB1cKWRWPbPDj5DTnaAvSj8sO0g9yNcl2W9ihcXPpU8B8td3j13-M06-GpvcRBSKcwaBNOu1lg4zgmXb0YwVJ8YlraF1U1Vwsg5_6z8oFkuA5pDV1tIS29Jl6mO-AdHk_ff_oXswyXfWRzsiPzh8qz68UTMeY5gxkHT_upsNNL6JMAc5jFqk_stil9QMc3ibQAT_9o72lRnqxF1CpFG5FOSa2X1yk2X8WblDiq5LEIg" alt="Class Attendance Management Website CAMWA illustration" class="w-full h-full object-cover">
-                </div>
-                <header class="flex flex-col gap-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Feb 2026 – Jun 2026</span>
-                    <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">
-                      <span data-design-text-token="label-sm">Fullstack • 2 Members</span>
-                    </span>
-                  </div>
-                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
-                    <a href="/projects/camwa/" class="absolute inset-0 z-10 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" aria-label="View Class Attendance Management Website project"></a>
-                    Class Attendance Management Website (CAMWA)
-                  </h3>
-                </header>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Multi-role academic attendance platform with PostgreSQL schema optimization, role-switching for Lecturer/Coordinator accounts, correction approval workflows, and real-time WebSocket notifications.
-                </p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 pt-1">
-                <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">PostgreSQL</span>
-                <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">RESTful API</span>
-                <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">WebSocket</span>
-                <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Multi-Role Auth</span>
-              </div>
+              <footer class="project-actions">
+                <span class="project-action" aria-disabled="true" title="Repository link unavailable">Link Repo <span aria-hidden="true">&lt;&gt;</span></span>
+                <a class="project-action project-action-detail" href="/projects/resume-screening/">Detail <span aria-hidden="true">→</span></a>
+              </footer>
             </article>
 
             <!-- Project 4: Sport Hall Booking -->
-            <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <article data-category="web" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="project-card relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5 h-full">
               <div class="flex flex-col gap-4">
                 <div class="rounded-md overflow-hidden bg-light-surface-container-low aspect-video">
                   <img loading="lazy" decoding="async" src="https://lh3.googleusercontent.com/aida/ALJJyrAadyDPgIxywSczaRSZWItfXexCrTEk8rW76YaHq1k0PotOuiKKONrEK_ENRfFDJRxTRaHbee2_Ex8EYxGg8JwP5lZL6hKdsPyThXGQG8CG8zzUsua55Zch-aHnpLRjta-oDLgsAJipat1BlyocnOggnFVfZ_XdRsttzWrHPdXcUxkimy7lRKb8vzY2vOm7NAkpofjZ8ZzF5fOsCON_igZistZ4bnoOJ7EBaoGruLLbuis7XO5-jnWSg2z61Q" alt="Sport Hall Booking System Website illustration" class="w-full h-full object-cover">
                 </div>
                 <header class="flex flex-col gap-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Feb 2024 – Sep 2024</span>
+                    <span data-design-text-token="label-sm" class="project-date font-label text-label-sm text-light-primary">Feb 2024 – Sep 2024</span>
                     <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">
                       <span data-design-text-token="label-sm">Fullstack • 5 Members</span>
                     </span>
@@ -847,6 +931,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Tailwind CSS</span>
                 <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Spring Boot</span>
               </div>
+              <footer class="project-actions">
+                <span class="project-action" aria-disabled="true" title="Repository link unavailable">Link Repo <span aria-hidden="true">&lt;&gt;</span></span>
+                <a class="project-action project-action-detail" href="/projects/sport-hall-booking/">Detail <span aria-hidden="true">→</span></a>
+              </footer>
             </article>
           </div>
         </div>
@@ -1053,7 +1141,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span>Soft Skills &amp; Strengths</span>
                 </h4>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                  Teamwork • Time Management • Adaptability • Problem-Solving • Cross-Cultural Collaboration
+                  Problem-Solving & Critical Thinking • Teamwork & Communication skills • Time Management • Microsoft Office Proficiency (Word, Excel, PowerPoint)
                 </p>
               </div>
             </div>
@@ -1234,36 +1322,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window.addEventListener('hashchange', scheduleNavUpdate);
       new ResizeObserver(scheduleNavUpdate).observe(siteHeader);
       document.fonts.ready.then(scheduleNavUpdate);
-
-      // Project filter interaction
-      const filterBtns = document.querySelectorAll('.project-filter-btn');
-      const projectCards = document.querySelectorAll('.project-card');
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-          filterBtns.forEach((b) => {
-            const isSelected = b === btn;
-            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-            if (isSelected) {
-              b.classList.remove('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface');
-              b.classList.add('bg-pika-yellow', 'text-light-on-primary-container');
-            } else {
-              b.classList.remove('bg-pika-yellow', 'text-light-on-primary-container');
-              b.classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface');
-            }
-          });
-
-          projectCards.forEach((card) => {
-            const category = card.getAttribute('data-category');
-            if (filter === 'all' || category === filter) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
-        });
-      });
 
       // Copy email interaction
       const copyBtn = document.getElementById('copy-email-btn');
